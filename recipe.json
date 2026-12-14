@@ -1,0 +1,107 @@
+{
+  "id": "apick-vehicle-catalog-export",
+  "bin": "vehicle-catalog-export",
+  "title": "차량 카탈로그 내보내기",
+  "description": "제조사·차명·연식 조건의 차량 목록을 내려받아 타이어 규격 등과 함께 CSV 로 저장합니다.",
+  "usage": "",
+  "input": {
+    "type": "none"
+  },
+  "options": [
+    {
+      "name": "maker",
+      "help": "제조사"
+    },
+    {
+      "name": "model",
+      "help": "차명"
+    },
+    {
+      "name": "year",
+      "help": "연식"
+    },
+    {
+      "name": "count",
+      "help": "최대 건수",
+      "default": "100"
+    },
+    {
+      "name": "offset",
+      "help": "시작 위치",
+      "default": "0"
+    },
+    {
+      "name": "tire-only",
+      "help": "타이어 정보 있는 차량만(true)"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/vehicle_catalog",
+      "params": {
+        "maker": "{opt.maker}",
+        "model": "{opt.model}",
+        "modelYear": "{opt.year}",
+        "limit": "{opt.count}",
+        "offset": "{opt.offset}",
+        "tireOnly": "{opt.tire-only}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "제원관리번호",
+      "path": [
+        "specId",
+        "제원관리번호",
+        "id"
+      ]
+    },
+    {
+      "name": "제조사",
+      "path": [
+        "제조사",
+        "maker"
+      ]
+    },
+    {
+      "name": "차명",
+      "path": [
+        "차명",
+        "model"
+      ]
+    },
+    {
+      "name": "연식",
+      "path": [
+        "연식",
+        "modelYear"
+      ]
+    },
+    {
+      "name": "등급",
+      "path": [
+        "등급",
+        "trim"
+      ]
+    },
+    {
+      "name": "전륜타이어",
+      "path": [
+        "전륜타이어",
+        "frontTire"
+      ]
+    }
+  ],
+  "rows": {
+    "path": [
+      "차량목록",
+      "차량들",
+      "items",
+      "vehicles"
+    ]
+  },
+  "noInputColumn": true,
+  "defaultFormat": "csv"
+}

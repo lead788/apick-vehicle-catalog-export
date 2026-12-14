@@ -1,0 +1,46 @@
+{
+  "sampleKind": "none",
+  "sampleFile": "sample.txt",
+  "sampleOptions": {
+    "maker": "기아",
+    "count": "50"
+  },
+  "mock": {
+    "/rest/vehicle_catalog": {
+      "차량목록": [
+        {
+          "specId": 101,
+          "제조사": "기아",
+          "차명": "K5",
+          "연식": 2023,
+          "등급": "프레스티지",
+          "전륜타이어": "235/45R18"
+        }
+      ],
+      "cost": 10
+    }
+  },
+  "expect": {
+    "차명": "K5",
+    "전륜타이어": "235/45R18"
+  },
+  "expectedRows": [
+    {
+      "제원관리번호": 101,
+      "제조사": "기아",
+      "차명": "K5",
+      "연식": 2023,
+      "등급": "프레스티지",
+      "전륜타이어": "235/45R18",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/vehicle_catalog"
+  ],
+  "expectedFirstParams": {
+    "maker": "기아",
+    "limit": "50",
+    "offset": "0"
+  }
+}

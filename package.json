@@ -1,0 +1,25 @@
+{
+  "name": "apick-vehicle-catalog-export",
+  "version": "1.0.0",
+  "description": "차량 카탈로그 내보내기 — 제조사·차명·연식 조건의 차량 목록을 내려받아 타이어 규격 등과 함께 CSV 로 저장합니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "vehicle-catalog-export": "bin/vehicle-catalog-export.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/vehicle-catalog-export.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "vehicle",
+    "catalog"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}
